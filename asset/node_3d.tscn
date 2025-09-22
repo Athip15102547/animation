@@ -1,0 +1,120 @@
+[gd_scene load_steps=9 format=3 uid="uid://cyesai0yekahd"]
+
+[ext_resource type="Script" uid="uid://dkxuq0d35l28a" path="res://asset/node_3d.gd" id="1_jc768"]
+[ext_resource type="PackedScene" uid="uid://jnuiib7ku5bs" path="res://asset/Run.tscn" id="2_jc768"]
+[ext_resource type="PackedScene" uid="uid://tf3pu6d3tpf2" path="res://asset/Crouched Walking.tscn" id="3_7yun0"]
+[ext_resource type="PackedScene" uid="uid://dqsun7oan2ifs" path="res://asset/Falling Forward Death.tscn" id="4_vamhd"]
+[ext_resource type="Script" uid="uid://cj8fqo7gomrv3" path="res://asset/lighting_controller.gd" id="5_lighting"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 1
+background_color = Color(0.05, 0.1, 0.2, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.4, 0.6, 0.8, 1)
+ambient_light_energy = 0.3
+reflected_light_source = 2
+tonemap_mode = 2
+glow_enabled = true
+glow_strength = 1.2
+glow_bloom = 0.1
+adjustment_enabled = true
+adjustment_brightness = 1.1
+adjustment_contrast = 1.2
+adjustment_saturation = 1.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jc768"]
+albedo_color = Color(0.2, 0.15, 0.1, 1)
+metallic = 0.1
+roughness = 0.8
+
+[sub_resource type="QuadMesh" id="QuadMesh_7yun0"]
+
+[node name="Node3D" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0180588, 0.106812, -0.0492325)
+script = ExtResource("1_jc768")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.931215, 0.364471, 0, -0.364471, 0.931215, 13.0109, 8.2704, 12.6387)
+environment = SubResource("Environment_1")
+
+[node name="Run" parent="." instance=ExtResource("2_jc768")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.545, 0, 0.0836954)
+
+[node name="CrouchedWalking" parent="." instance=ExtResource("3_7yun0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.0205, 0, -6.59507)
+
+[node name="FallingForwardDeath" parent="." instance=ExtResource("4_vamhd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6083, -4.76837e-07, 0.183607)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(128.417, 0, 0, 0, -4.50539e-06, 10.7104, 0, -103.071, -4.68165e-07, -0.241476, 0.106812, 0.032753)
+material_override = SubResource("StandardMaterial3D_jc768")
+mesh = SubResource("QuadMesh_7yun0")
+
+[node name="LightingSystem" type="Node3D" parent="."]
+script = ExtResource("5_lighting")
+
+[node name="MainDirectionalLight" type="DirectionalLight3D" parent="LightingSystem"]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 10, 0)
+light_color = Color(1, 0.95, 0.8, 1)
+light_energy = 1.2
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_max_distance = 200.0
+
+[node name="RimLight" type="DirectionalLight3D" parent="LightingSystem"]
+transform = Transform3D(-0.707107, 0.5, -0.5, 0, 0.707107, 0.707107, 0.707107, 0.5, -0.5, 0, 8, 0)
+light_color = Color(0.8, 0.9, 1.2, 1)
+light_energy = 0.8
+
+[node name="KeyLight" type="SpotLight3D" parent="LightingSystem"]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 15, 12, 8)
+light_color = Color(1, 0.8, 0.6, 1)
+light_energy = 2.5
+shadow_enabled = true
+shadow_bias = 0.1
+shadow_blur = 2.0
+spot_range = 25.0
+spot_angle_attenuation = 2.0
+
+[node name="FillLight" type="SpotLight3D" parent="LightingSystem"]
+transform = Transform3D(-0.866025, -0.25, -0.433013, 0, 0.866025, 0.5, 0.5, -0.433013, -0.75, 5, 8, -5)
+light_color = Color(0.6, 0.8, 1.2, 1)
+light_energy = 1.5
+shadow_enabled = true
+shadow_bias = 0.1
+shadow_blur = 1.8
+spot_range = 20.0
+spot_angle = 60.0
+spot_angle_attenuation = 1.5
+
+[node name="AccentLights" type="Node3D" parent="LightingSystem"]
+
+[node name="WarmAccent" type="OmniLight3D" parent="LightingSystem/AccentLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 3, -3)
+light_color = Color(1.2, 0.6, 0.4, 1)
+light_energy = 1.8
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_blur = 1.2
+omni_range = 12.0
+omni_attenuation = 2.0
+
+[node name="CoolAccent" type="OmniLight3D" parent="LightingSystem/AccentLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, -8)
+light_color = Color(0.4, 0.8, 1.2, 1)
+light_energy = 1.5
+shadow_enabled = true
+shadow_bias = 0.05
+omni_range = 10.0
+omni_attenuation = 1.8
+
+[node name="PurpleAccent" type="OmniLight3D" parent="LightingSystem/AccentLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2, 5)
+light_color = Color(0.8, 0.4, 1.2, 1)
+light_energy = 1.2
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_blur = 0.8
+omni_range = 8.0
+omni_attenuation = 2.2
